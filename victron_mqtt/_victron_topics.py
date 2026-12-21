@@ -752,6 +752,15 @@ topics: list[TopicDescriptor] = [
         metric_type=MetricType.VOLTAGE,
     ),
     TopicDescriptor(
+        topic="N/{installation_id}/battery/{device_id}/DeviceState",
+        message_type=MetricKind.SENSOR,
+        short_id="battery_device_state",
+        name="BMS charging state",
+        description="Charging state reported by the BMS, such as bulk, absorption or float.",
+        value_type=ValueType.ENUM,
+        enum=State,
+    ),
+    TopicDescriptor(
         topic="N/{installation_id}/battery/{device_id}/History/AutomaticSyncs",
         message_type=MetricKind.SENSOR,
         short_id="battery_automatic_syncs",
